@@ -1,0 +1,66 @@
+@model IEnumerable<StudentMvcLab.Models.Course>
+
+@{
+    ViewData["Title"] = "Courses";
+}
+
+<h1>Courses</h1>
+
+<p>
+    <a asp-action="Create">Create New</a>
+</p>
+
+<div class="card mb-4">
+    <div class="card-body">
+        <form asp-action="Index" method="get" class="row g-3 align-items-end">
+            <div class="col-md-5">
+                <label for="searchString" class="form-label">Course title</label>
+                <input type="text" id="searchString" name="searchString" class="form-control"
+                       value="@ViewData["CurrentSearch"]" placeholder="Search by keyword" />
+            </div>
+            <div class="col-md-4">
+                <label for="departmentId" class="form-label">Department</label>
+                <select id="departmentId" name="departmentId" class="form-select"
+                        asp-items="@(ViewData["Departments"] as SelectList)">
+                    <option value="">All Departments</option>
+                </select>
+            </div>
+            <div class="col-md-3">
+                <button type="submit" class="btn btn-primary">Filter</button>
+                <a asp-action="Index" class="btn btn-secondary">Reset</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>@Html.DisplayNameFor(model => model.Title)</th>
+            <th>@Html.DisplayNameFor(model => model.Department)</th>
+            <th>Enrolled Students</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@if (!Model.Any())
+{
+        <tr>
+            <td colspan="4" class="text-muted">No courses match your search.</td>
+        </tr>
+}
+@foreach (var item in Model)
+{
+        <tr>
+            <td>@item.Title</td>
+            <td>@item.Department?.Name</td>
+            <td>@item.Enrollments.Count</td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.Id">Edit</a> |
+                <a asp-action="Details" asp-route-id="@item.Id">Details</a> |
+                <a asp-action="Delete" asp-route-id="@item.Id">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>
